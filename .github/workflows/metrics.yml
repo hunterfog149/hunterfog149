@@ -20,7 +20,10 @@ jobs:
           user: hunterfog149
           filename: github-metrics.svg
           template: classic
-          base: header, activity, community, repositories, metadata
+          base: header, activity, repositories, metadata
+          # Hide the header's left column ("Joined GitHub" and "Followed by")
+          extras_css: |
+            section:has(> h1 > img.avatar) > .row > section:first-child { display: none !important; }
           config_timezone: America/New_York
           plugin_isocalendar: yes
           plugin_isocalendar_duration: half-year
